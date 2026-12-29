@@ -1,0 +1,3 @@
+import {RINKS} from '../data/rinks.js';import {SKIPS,SKIP_STYLE} from '../data/skips.js';import {mulberry} from '../core/rng.js';
+export function makeLadder(){return RINKS.map((name,i)=>({rink:i+1,name,skip:SKIPS[i*2],style:SKIP_STYLE[i%SKIP_STYLE.length],w:[3,3,2,2,2,1,1,0][i],l:[1,1,2,2,2,3,3,4][i],pts:[7,6,5,4,3,2,1,0][i],endsFor:18-i,endsAgainst:12+i}))}
+export function simOtherRinks(ladder,end){const r=mulberry(9000+end*37);ladder.forEach((row,i)=>{if(i<2)return;const p=Math.floor(r()*3);row.endsFor+=p;row.endsAgainst+=Math.floor(r()*2);row.pts+=p>0?1:0});return ladder.slice().sort((a,b)=>b.pts-a.pts||b.endsFor-a.endsFor)}

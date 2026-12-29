@@ -1,0 +1,1 @@
+export function bindKeys(handler){addEventListener('keydown',e=>{if(['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();handler(e.code,true)});addEventListener('keyup',e=>handler(e.code,false))}
