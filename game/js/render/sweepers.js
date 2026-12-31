@@ -3,6 +3,7 @@ import {TEAMS} from '../data/teams.js';import {mapPt} from './projection-map.js'
 // under shoes), jacket torso, head+cap, both arms down the brush shaft
 // to a brush head that touches the lane in front of the stone.
 function figure(ctx,x,y,team,flip,phase,brushDx,brushDy){
+ ctx.save();ctx.translate(x,y+40);ctx.scale(1.28,1.28);ctx.translate(-x,-(y+40));
  const t=TEAMS[team],bob=Math.sin(phase)*1.6;
  // ground shadow under feet
  ctx.beginPath();ctx.ellipse(x,y+40,20,6,0,0,7);ctx.fillStyle='rgba(20,50,70,0.30)';ctx.fill();
@@ -34,7 +35,7 @@ function figure(ctx,x,y,team,flip,phase,brushDx,brushDy){
  ctx.save();ctx.translate(bx,by);ctx.rotate(0.5*flip);
  ctx.fillStyle='rgba(20,50,70,0.25)';ctx.fillRect(-15,3,30,5);
  ctx.fillStyle=t.accent;ctx.fillRect(-15,-4,30,8);
- ctx.fillStyle='#f7fbfc';ctx.fillRect(-15,2,30,2.4);ctx.restore();
+ ctx.fillStyle='#f7fbfc';ctx.fillRect(-15,2,30,2.4);ctx.restore();ctx.restore();
 }
 export function drawSweepers(ctx,state){
  const s=state.active;if(!s||s.dead)return;

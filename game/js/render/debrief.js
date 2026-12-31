@@ -3,7 +3,7 @@ import {panel,text,C} from './palette.js';import {TEAMS} from '../data/teams.js'
 // teams' stones stay visible on the right while the strip is read.
 export function drawDebrief(ctx,state){
  if(state.mode!=='debrief')return;
- const x=186,y=176,w=452,h=352,cx=x+w/2;
+ const x=196,y=196,w=430,h=300,cx=x+w/2;
  panel(ctx,x,y,w,h,'rgba(9,42,60,0.95)');
  const r=state.lastEnd||{team:null,points:0};
  text(ctx,r.team?`${TEAMS[r.team].name} +${r.points}`:'BLANK END',cx,y+42,36,C.gold,'center',900);
@@ -14,7 +14,7 @@ export function drawDebrief(ctx,state){
   panel(ctx,ex,y+158,38,58,i+1===state.end?'#14506b':'#102f45');
   text(ctx,'E'+(i+1),ex+19,y+176,10,C.muted,'center',800);
   text(ctx,e?(e.team?e.points:'0'):'·',ex+19,y+200,17,e&&e.team==='us'?C.teal:e&&e.team==='them'?'#ff8fa3':C.muted,'center',900)}
- text(ctx,'8 rinks · 16 rival skips · ladder right →',cx,y+244,12,C.muted,'center',800);
- text(ctx,state.end>=10?'ENTER — final ladder':'ENTER — next end, fresh sheet, heat reset',cx,y+282,13,C.white,'center',800);
- text(ctx,'heat resets, hammer stays with Kestrel',cx,y+310,11.5,C.muted,'center',700);
+ text(ctx,'8 rinks · 16 rival skips · ladder right →',cx,y+238,12,C.muted,'center',800);
+ text(ctx,state.end>=10?'ENTER — final ladder':'ENTER — next end, fresh sheet, heat reset',cx,y+266,13,C.white,'center',800);
+ text(ctx,'heat resets, hammer stays with Kestrel',cx,y+290,11.5,C.muted,'center',700);
 }
