@@ -1,16 +1,34 @@
-import {mapPt} from './projection-map.js';
-export function drawTrail(ctx,stone){
- if(!stone.trail||stone.trail.length<2)return;
- const pts=stone.trail.map(p=>mapPt(p.x,p.y));
- // slick lane: wide polished band under the trail
- ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));
- ctx.strokeStyle='rgba(255,140,60,0.28)';ctx.lineWidth=34;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
- ctx.strokeStyle='rgba(255,170,80,0.35)';ctx.lineWidth=18;ctx.stroke();
- ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));
- ctx.strokeStyle=stone.team==='us'?'rgba(18,181,201,0.85)':'rgba(230,57,70,0.75)';ctx.lineWidth=8;ctx.stroke();
- ctx.strokeStyle='rgba(255,255,255,0.92)';ctx.lineWidth=2.4;ctx.stroke();
- // ice spray particles kicked up by the brush
- pts.forEach((q,i)=>{for(let k=0;k<9;k++){const a=(i*9+k)*2.399,r=6+((i*31+k*17)%26);
-  ctx.fillStyle=k%3?'rgba(255,255,255,0.75)':'rgba(160,220,240,0.8)';
-  ctx.beginPath();ctx.arc(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r*0.55,1.6+(k%3),0,7);ctx.fill()}});
+import { mapPt, scaleAt, ANGLE } from './projection-map.js';
+
+// Brush trail: team-coloured polished line on top of the glossy lane,
+// cross-brush strokes and kicked-up ice spray along its length.
+export function drawTrail(ctx, stone) {
+  if (!stone.trail || stone.trail.length < 2) return;
+  const pts = stone.trail.map(p => mapPt(p.x, p.y));
+  const line = (style, w) => {
+    ctx.beginPath();
+    pts.forEach((q, i) => i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y));
+    ctx.strokeStyle = style; ctx.lineWidth = w;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  };
+  line(stone.team === 'us' ? 'rgba(18,181,201,0.55)' : 'rgba(230,57,70,0.50)', 13);
+  line('rgba(255,255,255,0.92)', 3);
+  // cross strokes: brush scrub marks perpendicular to travel
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
+  stone.trail.forEach((p, i) => {
+    if (i % 1) return;
+    const q = mapPt(p.x, p.y), w = scaleAt(p.x) * 0.30;
+    const ox = Math.sin(ANGLE) * w, oy = -Math.cos(ANGLE) * w;
+    ctx.beginPath(); ctx.moveTo(q.x - ox, q.y - oy); ctx.lineTo(q.x + ox, q.y + oy); ctx.stroke();
+  });
+  // ice spray
+  pts.forEach((q, i) => {
+    for (let k = 0; k < 8; k++) {
+      const a = (i * 8 + k) * 2.399, r = 7 + ((i * 31 + k * 17) % 30);
+      ctx.fillStyle = k % 3 ? 'rgba(255,255,255,0.8)' : 'rgba(160,220,240,0.85)';
+      ctx.beginPath();
+      ctx.arc(q.x + Math.cos(a) * r, q.y + Math.sin(a) * r * 0.5, 1.5 + (k % 3), 0, 7);
+      ctx.fill();
+    }
+  });
 }

@@ -13,10 +13,8 @@ import { deliver } from './sim/delivery.js';
 import { finishEnd, startNextEnd } from './sim/end-flow.js';
 import { simOtherRinks } from './sim/tournament.js';
 import { preset } from './scenes/presets.js';
-import { drawCrowd, drawAdjacentRinks } from './render/crowd.js';
+import { drawArenaBack, drawArenaFront, drawNearBoards } from './render/arena.js';
 import { setCamera } from './render/projection-map.js';
-import { drawVenueLights } from './render/venue-lights.js';
-import { drawBoards } from './render/boards.js';
 import { drawSheet } from './render/ice-sheet.js';
 import { drawHouse } from './render/house-rings.js';
 import { drawLaneGlow } from './render/lane-glow.js';
@@ -111,23 +109,25 @@ function update(dt) {
 function render() {
   hits = []; setCamera(state.camera);
   ctx.fillStyle = '#081f30'; ctx.fillRect(0, 0, VIEW.w, VIEW.h);
-  drawCrowd(ctx); drawBoards(ctx); drawAdjacentRinks(ctx); drawVenueLights(ctx, state.time);
+  drawArenaBack(ctx, state);
   drawSheet(ctx, state);
-  drawLaneGlow(ctx, state);
   drawHouse(ctx);
+  drawNearBoards(ctx);
+  drawLaneGlow(ctx, state);
   if (state.mode === 'aim') {
     const projBrush = project(state, true);
     drawTrail(ctx, { team: throwerFor(state), trail: projBrush.pts.slice(0, 60) });
-    drawProjection(ctx, project(state, false), 'rgba(192,57,43,0.9)', 'NO BRUSH', 585, 486);
-    drawProjection(ctx, projBrush, 'rgba(14,124,134,0.95)', 'WITH BRUSH', 505, 282);
+    drawProjection(ctx, project(state, false), 'rgba(192,57,43,0.95)', 'NO BRUSH', 548, 512);
+    drawProjection(ctx, projBrush, 'rgba(14,124,134,0.95)', 'WITH BRUSH', 688, 292);
     drawAim(ctx, state);
     const preview = makeStone(throwerFor(state), SHEET.hackX, 0);
     drawStone(ctx, preview, TEAMS[throwerFor(state)].short + ' TO THROW');
   }
   state.stones.filter(s => !s.dead).forEach(s => drawTrail(ctx, s));
   drawStones(ctx, state);
-  if (state.active && !state.active.dead) drawStone(ctx, state.active, state.stone + ' · ' + TEAMS[state.active.team].short);
+  if (state.active && !state.active.dead) drawStone(ctx, state.active, state.stone + ' · ' + TEAMS[state.active.team].short, true);
   drawSweepers(ctx, state); drawHouseSkips(ctx, state);
+  drawArenaFront(ctx, state);
   drawIceReport(ctx, state);
   drawShotCards(ctx, state, hits);
   drawMinimap(ctx, state);
